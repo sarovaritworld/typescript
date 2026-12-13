@@ -1,19 +1,16 @@
-function twoSum(nums: number[], target: number): number[] {
+function firstDuplicate(numArr:number[]):{duplicate:number|null, index:number|null}{
+    let seen = new Set<number>
 
-    let res:number[] = [];
-    for(let i =0;i<nums.length;i++){
+    for(const [index, num ] of numArr.entries()){
 
-        for(let j =i+1; j<nums.length; j++){
-            if(nums[i] + nums[j]==target){
-                res.push(i,j)
-            }
-
+        if(seen.has(num)){
+           return {duplicate: num, index}
+             
         }
+        seen.add(num)
     }
-    return res; 
-   
+    return {duplicate: null, index : null}
 }
 
-let nums = [2, 11, 15, 7]
-
-console.log(twoSum(nums, 9))
+const numArr = [1,2,3,4,5,2,2,3,1]
+console.log(firstDuplicate(numArr))
